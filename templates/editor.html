@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Editor</title>
+    <link rel="stylesheet" href="https://cdn.ckeditor.com/4.16.0/standard/ckeditor.css">
+    <script src="https://cdn.ckeditor.com/4.16.0/standard/ckeditor.js"></script>
+</head>
+<body>
+    <form action="/save" method="post">
+        <textarea name="ckeditor">{{ article_body|safe }}</textarea>
+        <input type="hidden" name="fname" value="{{ file_name }}">
+        <button type="submit">Save</button>
+    </form>
+    <script>
+        CKEDITOR.replace('ckeditor');
+    </script>
+</body>
+</html>

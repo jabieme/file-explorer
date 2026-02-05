@@ -559,3 +559,8 @@ p.folder-name {
 .open-button:hover {
   opacity: 1;
 }
+
+.explorer-content{
+  display:flex;
+  justify-content: space-evenly;
+}

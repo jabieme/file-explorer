@@ -1,16 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" type="image/x-icon" href="/favicon.ico">
-		<title>Filemanager</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <title>Filemanager</title>
   </head>
-    <body>		
-    {% block content %} 
-    {% endblock %} 
+  <body>
+    {% block content %} {% endblock %}
     <!-- Task 3 - Code Here -->
-
-	</body>
+    <div class="explorer-content">
+      {%for item in current_directories%}
+      <div class="folder" style="margin-left: 10px; margin-top: 40px">
+        <a href="/rm?dir={{item}}" style="color: red; font-size: smaller"
+          >Delete</a
+        >
+        <a href="/cd?path={{current_working_directory + '/' + item}}">
+          <div class="folder-icon-container">
+            <div class="folder-icon"></div>
+          </div>
+          <p class="folder-name" style="color: black">{{item}}</p>
+        </a>
+      </div>
+      {%endfor%} {%for item in current_files%}
+      <div class="folder" style="margin-right: 10px; margin-top: 40px">
+        <a href="/rmfile?dir={{item}}" style="color: red; font-size: smaller"
+          >Delete</a
+        >
+        <a href="/view?file={{current_working_directory + '/' + item}}">
+          <div class="doc-icon-container">
+            <div class="doc-icon" style="--icon-color: 116, 116, 116">
+              <p>{{item[-3:]}}</p>
+            </div>
+          </div>
+          <p class="folder-name" style="color: black">{{item}}</p>
+        </a>
+      </div>
+      {%endfor%}
+    </div>
+  </body>
 </html>
